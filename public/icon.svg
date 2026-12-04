@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="HireDriver">
+  <rect width="512" height="512" rx="128" fill="#172b4d"/>
+  <path d="M105 296h302l-31-94c-7-21-27-36-49-36H185c-22 0-42 15-49 36l-31 94Z" fill="#5ee0b5"/>
+  <path d="M88 298c0-20 16-36 36-36h264c20 0 36 16 36 36v80c0 18-14 32-32 32h-24v-30H144v30h-24c-18 0-32-14-32-32v-80Z" fill="#fff"/>
+  <circle cx="153" cy="326" r="28" fill="#172b4d"/>
+  <circle cx="359" cy="326" r="28" fill="#172b4d"/>
+  <path d="M170 218h172l14 44H156l14-44Z" fill="#d8f8ed"/>
+</svg>

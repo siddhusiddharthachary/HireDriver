@@ -1,0 +1,187 @@
+HireDriver-V1/
+├── docs/
+│   ├── ARCHITECTURE.md
+│   ├── DEPLOYMENT.md
+│   ├── LAUNCH_CHECKLIST.md
+│   ├── OPERATIONS_RUNBOOK.md
+│   ├── PRIVACY_AND_RETENTION.md
+│   ├── SAFETY_AND_LEGAL_GATE.md
+│   ├── SRD.md
+│   ├── TEST_PLAN.md
+│   ├── TROUBLESHOOTING.md
+│   ├── USER_GUIDE.md
+│   └── VALIDATION_REPORT.md
+├── public/
+│   ├── apple-touch-icon.png
+│   ├── icon-192.png
+│   ├── icon-512.png
+│   ├── icon.svg
+│   └── manifest.webmanifest
+├── scripts/
+│   ├── setup.ps1
+│   ├── static-audit.mjs
+│   ├── validate-env.mjs
+│   └── verify.ps1
+├── src/
+│   ├── app/
+│   │   ├── admin/
+│   │   │   ├── trips/
+│   │   │   │   └── [id]/
+│   │   │   │       └── page.tsx
+│   │   │   └── page.tsx
+│   │   ├── api/
+│   │   │   ├── admin/
+│   │   │   │   ├── drivers/
+│   │   │   │   │   └── [id]/
+│   │   │   │   │       └── route.ts
+│   │   │   │   ├── incidents/
+│   │   │   │   │   └── [id]/
+│   │   │   │   │       └── route.ts
+│   │   │   │   ├── ledger/
+│   │   │   │   │   └── [id]/
+│   │   │   │   │       └── route.ts
+│   │   │   │   ├── overview/
+│   │   │   │   │   └── route.ts
+│   │   │   │   └── payments/
+│   │   │   │       └── [id]/
+│   │   │   │           └── route.ts
+│   │   │   ├── health/
+│   │   │   │   └── route.ts
+│   │   │   ├── incidents/
+│   │   │   │   └── route.ts
+│   │   │   ├── payments/
+│   │   │   │   ├── create/
+│   │   │   │   │   └── route.ts
+│   │   │   │   ├── demo-confirm/
+│   │   │   │   │   └── route.ts
+│   │   │   │   └── manual-submit/
+│   │   │   │       └── route.ts
+│   │   │   ├── profile/
+│   │   │   │   ├── driver/
+│   │   │   │   │   └── route.ts
+│   │   │   │   └── route.ts
+│   │   │   ├── ratings/
+│   │   │   │   └── route.ts
+│   │   │   ├── trips/
+│   │   │   │   ├── [id]/
+│   │   │   │   │   ├── accept/
+│   │   │   │   │   │   └── route.ts
+│   │   │   │   │   ├── cancel/
+│   │   │   │   │   │   └── route.ts
+│   │   │   │   │   ├── complete/
+│   │   │   │   │   │   └── route.ts
+│   │   │   │   │   ├── driver-release/
+│   │   │   │   │   │   └── route.ts
+│   │   │   │   │   ├── location/
+│   │   │   │   │   │   └── route.ts
+│   │   │   │   │   ├── refuse/
+│   │   │   │   │   │   └── route.ts
+│   │   │   │   │   ├── start/
+│   │   │   │   │   │   └── route.ts
+│   │   │   │   │   ├── transition/
+│   │   │   │   │   │   └── route.ts
+│   │   │   │   │   └── route.ts
+│   │   │   │   └── route.ts
+│   │   │   └── zones/
+│   │   │       └── route.ts
+│   │   ├── auth/
+│   │   │   └── callback/
+│   │   │       └── route.ts
+│   │   ├── dashboard/
+│   │   │   └── page.tsx
+│   │   ├── driver/
+│   │   │   ├── trips/
+│   │   │   │   └── [id]/
+│   │   │   │       └── page.tsx
+│   │   │   └── page.tsx
+│   │   ├── forgot-password/
+│   │   │   └── page.tsx
+│   │   ├── login/
+│   │   │   └── page.tsx
+│   │   ├── owner/
+│   │   │   ├── trips/
+│   │   │   │   ├── [id]/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   └── new/
+│   │   │   │       └── page.tsx
+│   │   │   └── page.tsx
+│   │   ├── pilot-rules/
+│   │   │   └── page.tsx
+│   │   ├── privacy/
+│   │   │   └── page.tsx
+│   │   ├── profile/
+│   │   │   └── page.tsx
+│   │   ├── reset-password/
+│   │   │   └── page.tsx
+│   │   ├── safety/
+│   │   │   └── page.tsx
+│   │   ├── share/
+│   │   │   └── [token]/
+│   │   │       └── page.tsx
+│   │   ├── signup/
+│   │   │   └── page.tsx
+│   │   ├── globals.css
+│   │   ├── layout.tsx
+│   │   ├── loading.tsx
+│   │   ├── not-found.tsx
+│   │   └── page.tsx
+│   ├── components/
+│   │   ├── AdminDashboard.tsx
+│   │   ├── AdminTripDetail.tsx
+│   │   ├── AppHeader.tsx
+│   │   ├── DriverDashboard.tsx
+│   │   ├── DriverTripDetail.tsx
+│   │   ├── DriverVerificationForm.tsx
+│   │   ├── EmptyState.tsx
+│   │   ├── EvidenceUploader.tsx
+│   │   ├── ForgotPasswordForm.tsx
+│   │   ├── IncidentForm.tsx
+│   │   ├── LocationTracker.tsx
+│   │   ├── LoginForm.tsx
+│   │   ├── NewTripForm.tsx
+│   │   ├── OwnerDashboard.tsx
+│   │   ├── OwnerTripDetail.tsx
+│   │   ├── PaymentPanel.tsx
+│   │   ├── PrivateFileUploader.tsx
+│   │   ├── ProfileForm.tsx
+│   │   ├── RatingForm.tsx
+│   │   ├── ResetPasswordForm.tsx
+│   │   ├── SignupForm.tsx
+│   │   ├── StatusBadge.tsx
+│   │   ├── TripCard.tsx
+│   │   └── TripTimeline.tsx
+│   └── lib/
+│       ├── supabase/
+│       │   ├── admin.ts
+│       │   ├── client.ts
+│       │   ├── proxy.ts
+│       │   └── server.ts
+│       ├── api.ts
+│       ├── auth.ts
+│       ├── constants.ts
+│       ├── env.ts
+│       ├── fetcher.ts
+│       ├── navigation.ts
+│       ├── trips.ts
+│       ├── types.ts
+│       ├── utils.ts
+│       └── validation.ts
+├── supabase/
+│   ├── migrations/
+│   │   └── 001_initial.sql
+│   ├── maintenance.sql
+│   ├── make_admin.sql
+│   ├── seed.sql
+│   └── smoke_test.sql
+├── .env.example
+├── .gitignore
+├── .nvmrc
+├── eslint.config.mjs
+├── netlify.toml
+├── next-env.d.ts
+├── next.config.ts
+├── package.json
+├── proxy.ts
+├── README.md
+├── SECURITY.md
+└── tsconfig.json
