@@ -47,7 +47,9 @@ export async function GET() {
     const [driversResult, paymentsResult, tripsResult, incidentsResult, ledgerResult] = await Promise.all([
       admin
         .from("profiles")
-        .select("id, full_name, phone, approval_status, reliability_strikes, created_at, driver_profiles(*)")
+        .select(
+          "id, full_name, phone, approval_status, reliability_strikes, created_at, driver_profiles!driver_profiles_driver_id_fkey(*)",
+        )
         .eq("role", "driver")
         .order("created_at", { ascending: false }),
       admin

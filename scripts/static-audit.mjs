@@ -97,6 +97,13 @@ if (!failures.some((item) => item.startsWith("Unresolved local import"))) {
   pass("All @/ local imports resolve to project files.");
 }
 
+const adminOverviewRoute = read("src/app/api/admin/overview/route.ts");
+if (adminOverviewRoute.includes("driver_profiles!driver_profiles_driver_id_fkey(*)")) {
+  pass("Admin overview disambiguates the driver profile relationship.");
+} else {
+  fail("Admin overview must select driver_profiles through driver_profiles_driver_id_fkey.");
+}
+
 const migration = read("supabase/migrations/001_initial.sql");
 const requiredSql = [
   "create table public.trips",
