@@ -7,6 +7,9 @@
   },
   "scripts": {
     "dev": "next dev",
+    "dev:system-ca": "node --use-system-ca node_modules/next/dist/bin/next dev",
+    "diagnose:supabase": "node scripts/diagnose-supabase.mjs",
+    "diagnose:supabase:system-ca": "node --use-system-ca scripts/diagnose-supabase.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
