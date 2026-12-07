@@ -21,7 +21,13 @@ export function AdminTripDetail({ tripId }: { tripId: string }) {
     }
   }, [tripId]);
 
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => {
+    const initialLoadTimer = window.setTimeout(() => {
+      void load();
+    }, 0);
+
+    return () => window.clearTimeout(initialLoadTimer);
+  }, [load]);
   if (!trip) return <main className="app-main container">{error ? <div className="alert alert-error">{error}</div> : <div className="detail-skeleton" />}</main>;
 
   return (

@@ -34,9 +34,19 @@ export function OwnerTripDetail({ tripId }: { tripId: string }) {
   }, [tripId]);
 
   useEffect(() => {
-    void load();
-    const timer = window.setInterval(() => { if (document.visibilityState === "visible") void load(true); }, 8_000);
-    return () => window.clearInterval(timer);
+    const initialLoadTimer = window.setTimeout(() => {
+      void load();
+    }, 0);
+    const refreshTimer = window.setInterval(() => {
+      if (document.visibilityState === "visible") {
+        void load(true);
+      }
+    }, 8_000);
+
+    return () => {
+      window.clearTimeout(initialLoadTimer);
+      window.clearInterval(refreshTimer);
+    };
   }, [load]);
 
   async function cancel(event: FormEvent) {

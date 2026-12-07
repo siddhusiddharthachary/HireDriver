@@ -23,9 +23,19 @@ export function OwnerDashboard({ profile }: { profile: Profile }) {
   }, []);
 
   useEffect(() => {
-    void load();
-    const timer = window.setInterval(() => { if (document.visibilityState === "visible") void load(true); }, 10_000);
-    return () => window.clearInterval(timer);
+    const initialLoadTimer = window.setTimeout(() => {
+      void load();
+    }, 0);
+    const refreshTimer = window.setInterval(() => {
+      if (document.visibilityState === "visible") {
+        void load(true);
+      }
+    }, 10_000);
+
+    return () => {
+      window.clearTimeout(initialLoadTimer);
+      window.clearInterval(refreshTimer);
+    };
   }, [load]);
 
   const completed = data.history.filter((trip) => trip.status === "completed").length;

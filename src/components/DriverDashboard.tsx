@@ -26,17 +26,29 @@ export function DriverDashboard({ profile }: { profile: Profile }) {
         apiFetch<DriverTripsResponse>("/api/trips", { cache: "no-store" }),
         apiFetch<{ zones: Zone[] }>("/api/zones", { cache: "no-store" }),
       ]);
-      setData(trips); setZones(zoneResponse.zones); setError("");
-      if (!zoneId && zoneResponse.zones[0]) setZoneId(zoneResponse.zones[0].id);
+      setData(trips);
+      setZones(zoneResponse.zones);
+      setError("");
+      setZoneId((currentZoneId) => currentZoneId || zoneResponse.zones[0]?.id || "");
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Could not load driver requests.");
     } finally { if (!silent) setLoading(false); }
-  }, [zoneId]);
+  }, []);
 
   useEffect(() => {
-    void load();
-    const timer = window.setInterval(() => { if (document.visibilityState === "visible") void load(true); }, 10_000);
-    return () => window.clearInterval(timer);
+    const initialLoadTimer = window.setTimeout(() => {
+      void load();
+    }, 0);
+    const refreshTimer = window.setInterval(() => {
+      if (document.visibilityState === "visible") {
+        void load(true);
+      }
+    }, 10_000);
+
+    return () => {
+      window.clearTimeout(initialLoadTimer);
+      window.clearInterval(refreshTimer);
+    };
   }, [load]);
 
   async function toggleAvailability() {

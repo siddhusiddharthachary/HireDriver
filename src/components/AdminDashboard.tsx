@@ -71,9 +71,19 @@ export function AdminDashboard() {
   }, []);
 
   useEffect(() => {
-    void load();
-    const timer = window.setInterval(() => { if (document.visibilityState === "visible") void load(true); }, 15_000);
-    return () => window.clearInterval(timer);
+    const initialLoadTimer = window.setTimeout(() => {
+      void load();
+    }, 0);
+    const refreshTimer = window.setInterval(() => {
+      if (document.visibilityState === "visible") {
+        void load(true);
+      }
+    }, 15_000);
+
+    return () => {
+      window.clearTimeout(initialLoadTimer);
+      window.clearInterval(refreshTimer);
+    };
   }, [load]);
 
   async function patch(url: string, body?: object) {

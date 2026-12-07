@@ -42,7 +42,11 @@ const critical = [
   "supabase/smoke_test.sql",
 ];
 for (const file of critical) {
-  exists(file) ? pass(`Found ${file}`) : fail(`Missing ${file}`);
+  if (exists(file)) {
+    pass(`Found ${file}`);
+  } else {
+    fail(`Missing ${file}`);
+  }
 }
 
 try {
@@ -107,7 +111,11 @@ const requiredSql = [
   "incident-evidence",
 ];
 for (const marker of requiredSql) {
-  migration.includes(marker) ? pass(`SQL marker present: ${marker}`) : fail(`SQL marker missing: ${marker}`);
+  if (migration.includes(marker)) {
+    pass(`SQL marker present: ${marker}`);
+  } else {
+    fail(`SQL marker missing: ${marker}`);
+  }
 }
 const dollarQuotes = (migration.match(/\$\$/g) ?? []).length;
 if (dollarQuotes % 2 !== 0) fail("SQL migration has an unmatched $$ delimiter.");

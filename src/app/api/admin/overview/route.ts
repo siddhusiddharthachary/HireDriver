@@ -7,9 +7,31 @@ import { createAdminClient } from "@/lib/supabase/admin";
 export const dynamic = "force-dynamic";
 
 type PersonRow = { id: string; full_name: string; phone: string };
+type DriverProfileRow = {
+  license_number: string;
+  date_of_birth: string | null;
+  license_expiry: string | null;
+  experience_years: number | null;
+  can_drive_manual: boolean;
+  can_drive_automatic: boolean;
+  can_drive_ev: boolean;
+  emergency_contact_name: string;
+  emergency_contact_phone: string;
+  payout_upi: string;
+  verification_notes: string | null;
+  verified_at: string | null;
+  profile_photo_path: string | null;
+  license_path: string | null;
+  identity_path: string | null;
+};
 type DriverRow = {
-  id: string; full_name: string; phone: string; approval_status: string; reliability_strikes: number; created_at: string;
-  driver_profiles: Record<string, any> | Record<string, any>[] | null;
+  id: string;
+  full_name: string;
+  phone: string;
+  approval_status: string;
+  reliability_strikes: number;
+  created_at: string;
+  driver_profiles: DriverProfileRow | DriverProfileRow[] | null;
 };
 type PaymentRow = { id: string; trip_id: string; manual_utr: string | null; amount_paise: number; refund_amount_paise: number; status: string; created_at: string };
 type IncidentRow = {
